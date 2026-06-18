@@ -1,0 +1,8 @@
+model,strategy,task_id,solution_file,bug_type,explanation
+gpt,zero_shot,task_002,generated_code\gpt\zero_shot\task_002.py,Edge Case Error,The solution only counts lowercase vowels and fails on uppercase vowel input.
+gpt,zero_shot,task_003,generated_code\gpt\zero_shot\task_003.py,Requirement Misunderstanding,The solution does not ignore case or spaces when checking palindromes.
+gpt,zero_shot,task_004,generated_code\gpt\zero_shot\task_004.py,Edge Case Error,The solution uses max directly and fails when the input list is empty.
+gpt,zero_shot,task_005,generated_code\gpt\zero_shot\task_005.py,Logic Error,The solution uses set to remove duplicates and does not preserve the original order.
+gpt,zero_shot,task_007,generated_code\gpt\zero_shot\task_007.py,Edge Case Error,The solution does not handle negative input and may cause infinite recursion.
+gpt,zero_shot,task_008,generated_code\gpt\zero_shot\task_008.py,Logic Error,The solution uses incorrect Fibonacci base cases and returns the wrong value for n equals 0.
+gpt,zero_shot,task_010,generated_code\gpt\zero_shot\task_010.py,Requirement Misunderstanding,The solution does not ignore case or punctuation when counting word frequency.

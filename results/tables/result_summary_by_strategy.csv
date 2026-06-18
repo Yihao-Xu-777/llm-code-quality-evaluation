@@ -1,0 +1,3 @@
+model,strategy,total_samples,passed_samples,failed_samples,pass_rate
+gpt,improved_prompt,10,10,0,1.0
+gpt,zero_shot,10,4,6,0.4
