@@ -1,0 +1,6 @@
+task_id,function_name,description,input_type,expected_output_type
+task_001,reverse_string,Return the reverse of a given string.,string,string
+task_002,count_vowels,Count the number of vowels in a given string.,string,integer
+task_003,is_palindrome,Check whether a given string is a palindrome.,string,boolean
+task_004,find_max,Return the maximum number from a list of numbers.,list,number
+task_005,remove_duplicates,Remove duplicate items from a list while keeping the original order.,list,list
