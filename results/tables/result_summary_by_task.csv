@@ -1,0 +1,11 @@
+task_id,total_samples,passed_samples,failed_samples,pass_rate
+task_001,2,2,0,1.0
+task_002,2,1,1,0.5
+task_003,2,1,1,0.5
+task_004,2,1,1,0.5
+task_005,2,2,0,1.0
+task_006,2,2,0,1.0
+task_007,2,1,1,0.5
+task_008,2,1,1,0.5
+task_009,2,2,0,1.0
+task_010,2,1,1,0.5

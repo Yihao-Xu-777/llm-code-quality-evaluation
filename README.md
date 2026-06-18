@@ -27,22 +27,54 @@ llm-code-quality-evaluation/
 ├── generated_code/
 │   └── gpt/
 │       ├── zero_shot/
+│       │   ├── task_001.py
+│       │   ├── task_002.py
+│       │   ├── task_003.py
+│       │   ├── task_004.py
+│       │   ├── task_005.py
+│       │   ├── task_006.py
+│       │   ├── task_007.py
+│       │   ├── task_008.py
+│       │   ├── task_009.py
+│       │   └── task_010.py
 │       └── improved_prompt/
+│           ├── task_001.py
+│           ├── task_002.py
+│           ├── task_003.py
+│           ├── task_004.py
+│           ├── task_005.py
+│           ├── task_006.py
+│           ├── task_007.py
+│           ├── task_008.py
+│           ├── task_009.py
+│           └── task_010.py
 ├── tests/
 │   ├── test_task_001.py
 │   ├── test_task_002.py
 │   ├── test_task_003.py
 │   ├── test_task_004.py
-│   └── test_task_005.py
+│   ├── test_task_005.py
+│   ├── test_task_006.py
+│   ├── test_task_007.py
+│   ├── test_task_008.py
+│   ├── test_task_009.py
+│   └── test_task_010.py
 ├── analysis/
 │   ├── evaluate_correctness.py
+│   ├── create_bug_label_template.py
+│   ├── summarize_results.py
 │   └── generate_figures.py
 ├── results/
 │   ├── tables/
-│   │   └── correctness_results.csv
+│   │   ├── correctness_results.csv
+│   │   ├── result_summary_by_strategy.csv
+│   │   ├── result_summary_by_task.csv
+│   │   ├── bug_labels.csv
+│   │   └── bug_type_summary.csv
 │   └── figures/
 │       ├── pass_rate_by_strategy.png
-│       └── pass_rate_by_task.png
+│       ├── pass_rate_by_task.png
+│       └── bug_type_distribution.png
 ├── docs/
 │   ├── bug_taxonomy.md
 │   └── mini_report.md
@@ -108,20 +140,67 @@ The correctness results are saved in:
 results/tables/correctness_results.csv
 ```
 
+V2 also generates additional summary tables:
+
+```text
+results/tables/result_summary_by_strategy.csv
+results/tables/result_summary_by_task.csv
+results/tables/bug_labels.csv
+results/tables/bug_type_summary.csv
+```
+
 The result figures are saved in:
 
 ```text
 results/figures/pass_rate_by_strategy.png
 results/figures/pass_rate_by_task.png
+results/figures/bug_type_distribution.png
 ```
 
 ### Pass Rate by Prompt Strategy
 
 ![Pass Rate by Prompt Strategy](results/figures/pass_rate_by_strategy.png)
 
+This figure compares the overall pass rate of the two prompt strategies: `zero_shot` and `improved_prompt`.
+
 ### Pass Rate by Task
 
 ![Pass Rate by Task](results/figures/pass_rate_by_task.png)
+
+This figure shows the pass rate for each programming task. Tasks with lower pass rates may contain more edge cases or more detailed requirements.
+
+### Bug Type Distribution
+
+![Bug Type Distribution](results/figures/bug_type_distribution.png)
+
+This figure summarizes the manually labeled bug types for failed generated code samples.
+
+## V2 Update
+
+In V2, the project was expanded from 5 tasks to 10 tasks and from 10 generated code samples to 20 generated code samples.
+
+The current version includes:
+
+* 10 beginner-level Python programming tasks
+* 2 prompt strategies: `zero_shot` and `improved_prompt`
+* 20 generated code samples
+* unit-test-based correctness evaluation
+* manual bug type labeling for failed samples
+* result summary by prompt strategy
+* result summary by task
+* bug type distribution analysis
+* visualization of correctness and bug type results
+
+## Interpretation
+
+The V2 results are used to compare how different prompt strategies affect the correctness of LLM-generated code.
+
+The `zero_shot` prompt provides only a simple task description, so some generated solutions fail on edge cases or miss detailed requirements. For example, some zero-shot solutions fail to handle uppercase input, empty lists, negative numbers, punctuation, or order preservation.
+
+The `improved_prompt` strategy provides clearer input-output requirements and edge case instructions. Therefore, it is expected to achieve a higher pass rate than the zero-shot strategy.
+
+The bug type analysis helps explain why generated code fails, rather than only reporting whether it passes or fails. This makes the project closer to a small empirical software engineering study.
+
 
 ## Bug Taxonomy
 
